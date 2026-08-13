@@ -1,0 +1,125 @@
+{{> head }}
+
+<body class="bg-primary-blush-50 min-h-screen flex items-center justify-center">
+  <div class="max-w-4xl w-full mx-auto py-12 px-6">
+    
+    <div class="p-6 bg-white rounded-t-xl shadow-2xl border-t-8 border-primary-blush-500">
+      <h1 class="text-3xl font-extrabold text-primary-blush-700 flex items-center space-x-3">
+        <i data-lucide="user-plus" class="w-7 h-7 text-primary-blush-500"></i>
+        <span>Register New Student</span>
+      </h1>
+      <p class="text-gray-500 text-sm mt-1">Fill out the required fields to enroll a new student.</p>
+    </div>
+
+    {{#if error}}
+    <div class="bg-red-100 text-red-700 p-4 rounded-b-xl shadow-lg border-b-4 border-red-500 mb-6">
+      <div class="flex items-center space-x-2">
+        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        <span>{{ error }}</span>
+      </div>
+    </div>
+    {{/if}}
+
+    <form action="/students/create" method="POST" class="space-y-6 bg-white shadow-2xl p-8 rounded-b-xl">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <div>
+          <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+            <i data-lucide="fingerprint" class="w-5 h-5"></i>
+            <span>Student Number</span>
+          </label>
+          <input type="text" name="studentNumber" placeholder="e.g., MBC2025-00123" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150" required>
+        </div>
+        <div>
+          <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+            <span>Program</span>
+          </label>
+          <input type="text" name="program" placeholder="e.g., BSIT, BSCPE" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150" required>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+            <i data-lucide="user-round" class="w-5 h-5"></i>
+            <span>First Name</span>
+          </label>
+          <input type="text" name="firstName" placeholder="First Name" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150" required>
+        </div>
+        <div>
+          <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+            <i data-lucide="user-round-check" class="w-5 h-5"></i>
+            <span>Last Name</span>
+          </label>
+          <input type="text" name="lastName" placeholder="Last Name" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150" required>
+        </div>
+        
+        <div>
+          <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+            <i data-lucide="user-round-minus" class="w-5 h-5"></i>
+            <span>Middle Name (Optional)</span>
+          </label>
+          <input type="text" name="middleName" placeholder="Middle Name" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150">
+        </div>
+        <div>
+          <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+            <span>Section (Optional)</span>
+          </label>
+          <input type="text" name="section" placeholder="e.g., F1, F2, F3" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150">
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+            <span>Year Level</span>
+          </label>
+          <input type="text" name="yearLevel" placeholder="e.g., 1st, 2nd" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150" required>
+        </div>
+        <div>
+          <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+            <i data-lucide="users" class="w-5 h-5"></i>
+            <span>Gender</span>
+          </label>
+          <div class="relative">
+            <select name="gender" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150 appearance-none bg-white pr-10">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+            <i data-lucide="chevron-down" class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-primary-blush-400 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <div class="col-span-1 md:col-span-2">
+          <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+            <span>Email (Optional)</span>
+          </label>
+          <input type="email" name="email" placeholder="student@minsu.edu.cph" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150">
+        </div>
+
+        <div class="col-span-1 md:col-span-2">
+          <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+            <span>Contact Number (Optional)</span>
+          </label>
+          <input type="text" name="contactNumber" placeholder="+63 9xx xxx xxxx" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150">
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 pt-4">
+        <a href="/students" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium px-6 py-2 rounded-lg transition duration-150 flex items-center space-x-2">
+          <i data-lucide="x-circle" class="w-5 h-5"></i>
+          <span>Cancel</span>
+        </a>
+        <button type="submit" class="bg-primary-blush-500 text-white font-bold px-6 py-2 rounded-lg shadow-xl hover:bg-primary-blush-700 transition duration-300 transform hover:scale-[1.02] flex items-center space-x-2">
+          <i data-lucide="save" class="w-5 h-5"></i>
+          <span>Save Student</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</body>
+
+{{> footer }}

@@ -1,0 +1,73 @@
+{{> head }}
+<main class="max-w-7xl mx-auto px-6 py-16 w-full">
+        
+        <div class="bg-white p-12 rounded-3xl shadow-2xl mb-16 flex flex-col lg:flex-row items-center justify-between border-t-8 border-primary-blush-300">
+            <div class="lg:w-1/2 mb-8 lg:mb-0">
+                <p class="text-xl text-primary-blush-500 font-semibold mb-3">Welcome to the future of literacy.</p>
+                <h1 class="text-6xl font-extrabold text-primary-blush-700 leading-tight mb-6">
+                    Manage Your <span class="text-primary-blush-500">Library</span> with Elegance.
+                </h1>
+                <p class="text-gray-600 text-xl mb-8 max-w-lg">
+                    LibraryMES is the modern, beautiful, and intuitive system designed to simplify book management, tracking, and student engagement.
+                </p>
+                
+                <div class="flex space-x-4">
+                    <a href="/login" class="px-8 py-4 text-lg font-bold text-white bg-primary-blush-500 rounded-xl shadow-lg hover:bg-primary-blush-700 transition duration-300 transform hover:scale-105 flex items-center space-x-2">
+                        <i data-lucide="rocket" class="w-5 h-5"></i>
+                        <span>Start Managing</span>
+                    </a>
+                    <a href="/books" class="px-8 py-4 text-lg font-bold text-primary-blush-700 bg-primary-blush-100 border border-primary-blush-300 rounded-xl shadow-lg hover:bg-white transition duration-300 flex items-center space-x-2">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                        <span>Browse Catalog</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/3 flex justify-center">
+                <i data-lucide="book-open-check" class="w-48 h-48 text-primary-blush-300 opacity-75"></i>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-l-4 border-primary-blush-500 hover:shadow-2xl transition duration-300">
+                <i data-lucide="book-open-text" class="w-10 h-10 text-primary-blush-500 mb-4"></i>
+                <h3 class="text-xl font-bold text-primary-blush-700 mb-3">Book Cataloging</h3>
+                <p class="text-gray-600 mb-4">Easily add, categorize, and search your entire collection. Know exactly what you have and where it is.</p>
+                <a href="/books" class="text-primary-blush-500 font-semibold hover:text-primary-blush-700 flex items-center space-x-1">
+                    <span>Explore Books</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+            
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-l-4 border-primary-blush-500 hover:shadow-2xl transition duration-300">
+                <i data-lucide="graduation-cap" class="w-10 h-10 text-primary-blush-500 mb-4"></i>
+                <h3 class="text-xl font-bold text-primary-blush-700 mb-3">Student Profiles</h3>
+                <p class="text-gray-600 mb-4">Manage student borrowing history, overdue notices, and registration details in one clean profile.</p>
+                <a href="/students" class="text-primary-blush-500 font-semibold hover:text-primary-blush-700 flex items-center space-x-1">
+                    <span>Manage Students</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-l-4 border-primary-blush-500 hover:shadow-2xl transition duration-300">
+                <i data-lucide="send" class="w-10 h-10 text-primary-blush-500 mb-4"></i>
+                <h3 class="text-xl font-bold text-primary-blush-700 mb-3">Quick Transactions</h3>
+                <p class="text-gray-600 mb-4">Streamline the process of borrowing and returning books with a fast, error-proof digital system.</p>
+                <a href="/borrows" class="text-primary-blush-500 font-semibold hover:text-primary-blush-700 flex items-center space-x-1">
+                    <span>Go to Borrow</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+
+      </main>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
+{{> footer }}

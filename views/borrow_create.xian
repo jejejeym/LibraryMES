@@ -1,0 +1,92 @@
+{{> head }}
+
+<body class="bg-primary-blush-50 min-h-screen flex items-center justify-center">
+  <div class="max-w-md w-full mx-auto py-12 px-6">
+    
+    <div class="p-6 bg-white rounded-t-xl shadow-xl border-t-8 border-primary-blush-500">
+      <h1 class="text-3xl font-extrabold text-primary-blush-700 flex items-center space-x-3">
+        <i data-lucide="scan-line" class="w-7 h-7 text-primary-blush-500"></i>
+        <span>Register Book Borrow</span>
+      </h1>
+      <p class="text-gray-500 text-sm mt-1">Start a new transaction for a student and a book.</p>
+    </div>
+
+    <form action="/borrows/create" method="POST" class="space-y-5 bg-white shadow-xl p-6 rounded-b-xl border-b-8 border-primary-blush-500/0">
+
+      <div>
+        <label for="studentId" class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+          <i data-lucide="user-search" class="w-5 h-5"></i>
+          <span>Select Student</span>
+        </label>
+        <div class="relative">
+          <select name="studentId" id="studentId" required class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150 appearance-none bg-white pr-10">
+            <option value="" disabled selected>— Choose Student —</option>
+            {{#each students}}
+              <option value="{{this.id}}">
+                {{this.firstName}} {{this.middleName}} {{this.lastName}}
+              </option>
+            {{/each}}
+          </select>
+          <i data-lucide="chevron-down" class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-primary-blush-400 pointer-events-none"></i>
+        </div>
+      </div>
+
+      <div>
+        <label for="bookId" class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          <span>Select Book</span>
+        </label>
+        <div class="relative">
+          <select name="bookId" id="bookId" required class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150 appearance-none bg-white pr-10">
+            <option value="" disabled selected>— Choose Book —</option>
+            {{#each books}}
+              <option value="{{this.id}}">
+                {{this.title}} by {{this.author}}
+              </option>
+            {{/each}}
+          </select>
+          <i data-lucide="chevron-down" class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-primary-blush-400 pointer-events-none"></i>
+        </div>
+      </div>
+
+      <div>
+        <label for="borrowDate" class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+          <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+          <span>Borrow Date</span>
+        </label>
+        <input
+          type="date"
+          name="borrowDate"
+          id="borrowDate"
+          class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="returnDate" class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+          <i data-lucide="calendar-x" class="w-5 h-5"></i>
+          <span>Expected Return Date (Optional)</span>
+        </label>
+        <input
+          type="date"
+          name="returnDate"
+          id="returnDate"
+          class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150"
+        />
+      </div>
+
+      <div class="flex justify-center pt-4">
+        <button
+          type="submit"
+          class="bg-primary-blush-500 text-white font-bold w-full px-6 py-3 rounded-lg shadow-xl hover:bg-primary-blush-700 transition duration-300 transform hover:scale-[1.02] flex items-center justify-center space-x-2"
+        >
+          <i data-lucide="send" class="w-5 h-5"></i>
+          <span>Complete Transaction</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</body>
+
+{{> footer }}

@@ -1,0 +1,9 @@
+ <footer class="bg-primary-blush-700 text-white mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center items-center space-x-2 mb-2">
+                <i data-lucide="book-heart" class="w-5 h-5 text-primary-blush-300"></i>
+                <span class="text-lg font-semibold text-primary-blush-100">LibraryMES</span>
+            </div>
+            <p class="text-primary-blush-200 text-sm">© 2025 All Rights Reserved. Built with ❤️ and Elegance.</p>
+        </div>
+    </footer>

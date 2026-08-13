@@ -1,0 +1,99 @@
+{{> head}}
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mb-12">
+    <div class="bg-white p-7 rounded-xl shadow-2xl border-t-4 border-primary-blush-400 transform transition duration-300 hover:-translate-y-1">
+      <div class="flex justify-between items-center">
+        <h2 class="text-lg font-medium text-gray-500 uppercase tracking-wider">📚 Total Books</h2>
+        <i data-lucide="book-open-text" class="w-6 h-6 text-primary-blush-400"></i>
+      </div>
+      <p class="text-5xl font-extrabold text-primary-blush-700 mt-2">{{ totalBooks }}</p>
+    </div>
+
+    <div class="bg-white p-7 rounded-xl shadow-2xl border-t-4 border-primary-blush-400 transform transition duration-300 hover:-translate-y-1">
+      <div class="flex justify-between items-center">
+        <h2 class="text-lg font-medium text-gray-500 uppercase tracking-wider">🧑‍🎓 Total Students</h2>
+        <i data-lucide="users-2" class="w-6 h-6 text-primary-blush-400"></i>
+      </div>
+      <p class="text-5xl font-extrabold text-primary-blush-700 mt-2">{{ totalStudents }}</p>
+    </div>
+
+  <div class="bg-white p-8 rounded-xl shadow-2xl mb-8">
+    <h2 class="text-2xl font-bold mb-5 text-primary-blush-700 border-b pb-3 flex items-center space-x-2">
+      <i data-lucide="book-open-check" class="w-6 h-6 text-primary-blush-500"></i>
+      <span>Top Borrowed Books</span>
+    </h2>
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-primary-blush-200">
+        <thead class="bg-primary-blush-100">
+          <tr>
+            <th class="py-3 px-4 text-left text-sm font-semibold text-primary-blush-700 uppercase tracking-wider rounded-tl-lg">Book Title</th>
+            <th class="py-3 px-4 text-left text-sm font-semibold text-primary-blush-700 uppercase tracking-wider">Author</th>
+            <th class="py-3 px-4 text-left text-sm font-semibold text-primary-blush-700 uppercase tracking-wider rounded-tr-lg">Borrow Count</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-primary-blush-50">
+          {{#each topBooks}}
+            <tr class="hover:bg-primary-blush-50 transition duration-150">
+              <td class="py-3 px-4 whitespace-nowrap text-sm font-medium text-gray-900">{{this.Book.title}}</td>
+              <td class="py-3 px-4 whitespace-nowrap text-sm text-gray-600">{{this.Book.author}}</td>
+              <td class="py-3 px-4 whitespace-nowrap text-sm font-extrabold text-primary-blush-500">{{this.dataValues.borrowCount}}</td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="bg-white p-8 rounded-xl shadow-2xl mb-8">
+    <h2 class="text-2xl font-bold mb-5 text-primary-blush-700 border-b pb-3 flex items-center space-x-2">
+      <i data-lucide="award" class="w-6 h-6 text-primary-blush-500"></i>
+      <span>Top Borrowers</span>
+    </h2>
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-primary-blush-200">
+        <thead class="bg-primary-blush-100">
+          <tr>
+            <th class="py-3 px-4 text-left text-sm font-semibold text-primary-blush-700 uppercase tracking-wider rounded-tl-lg">Student</th>
+            <th class="py-3 px-4 text-left text-sm font-semibold text-primary-blush-700 uppercase tracking-wider rounded-tr-lg">Borrow Count</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-primary-blush-50">
+          {{#each topStudents}}
+            <tr class="hover:bg-primary-blush-50 transition duration-150">
+              <td class="py-3 px-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                <i data-lucide="user" class="w-4 h-4 text-primary-blush-300 inline mr-2"></i>
+                {{this.Student.firstName}} {{this.Student.lastName}}
+              </td>
+              <td class="py-3 px-4 whitespace-nowrap text-sm font-extrabold text-primary-blush-500">{{this.dataValues.borrowCount}}</td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="bg-white p-8 rounded-xl shadow-2xl mb-12">
+    <h2 class="text-2xl font-bold mb-5 text-primary-blush-700 border-b pb-3 flex items-center space-x-2">
+      <i data-lucide="pencil-ruler" class="w-6 h-6 text-primary-blush-500"></i>
+      <span>Top Authors by Collection Size</span>
+    </h2>
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-primary-blush-200">
+        <thead class="bg-primary-blush-100">
+          <tr>
+            <th class="py-3 px-4 text-left text-sm font-semibold text-primary-blush-700 uppercase tracking-wider rounded-tl-lg">Author</th>
+            <th class="py-3 px-4 text-left text-sm font-semibold text-primary-blush-700 uppercase tracking-wider rounded-tr-lg">Book Count</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-primary-blush-50">
+          {{#each topAuthors}}
+            <tr class="hover:bg-primary-blush-50 transition duration-150">
+              <td class="py-3 px-4 whitespace-nowrap text-sm font-medium text-gray-900">{{this.author}}</td>
+              <td class="py-3 px-4 whitespace-nowrap text-sm font-extrabold text-primary-blush-500">{{this.dataValues.bookCount}}</td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{{> footer }}

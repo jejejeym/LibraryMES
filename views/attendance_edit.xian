@@ -1,0 +1,78 @@
+{{> head }}
+
+<body class="bg-primary-blush-50 min-h-screen flex items-center justify-center">
+  <div class="max-w-md w-full mx-auto py-12 px-6">
+    
+    <div class="p-6 bg-white rounded-t-xl shadow-xl border-t-8 border-primary-blush-500">
+      <h1 class="text-3xl font-extrabold text-primary-blush-700 flex items-center space-x-3">
+        <i data-lucide="calendar-edit" class="w-7 h-7 text-primary-blush-500"></i>
+        <span>Edit Attendance Record</span>
+      </h1>
+      <p class="text-gray-500 text-sm mt-1">Update the details for this student's attendance.</p>
+    </div>
+
+    <form action="/attendance/edit/{{record.id}}" method="POST" class="space-y-5 bg-white shadow-xl p-6 rounded-b-xl border-b-8 border-primary-blush-500/0">
+      
+      <div>
+        <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+          <i data-lucide="user-search" class="w-5 h-5"></i>
+          <span>Select Student</span>
+        </label>
+        <div class="relative">
+          <select name="studentId" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150 appearance-none bg-white pr-10" required>
+            {{#each students}}
+              <option value="{{this.id}}" {{#if (eq this.id ../record.studentId)}}selected{{/if}}>
+                {{this.firstName}} {{this.lastName}}
+              </option>
+            {{/each}}
+          </select>
+          <i data-lucide="chevron-down" class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-primary-blush-400 pointer-events-none"></i>
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+          <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+          <span>Date</span>
+        </label>
+        <input type="date" name="date" value="{{record.date}}" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150" required>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+          <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+          <span>Status</span>
+        </label>
+        <div class="relative">
+          <select name="status" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150 appearance-none bg-white pr-10" required>
+            <option value="Present" {{#if (eq record.status 'Present')}}selected{{/if}}>Present</option>
+            <option value="Absent" {{#if (eq record.status 'Absent')}}selected{{/if}}>Absent</option>
+            <option value="Excused" {{#if (eq record.status 'Excused')}}selected{{/if}}>Excused</option>
+          </select>
+          <i data-lucide="chevron-down" class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-primary-blush-400 pointer-events-none"></i>
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-2 text-primary-blush-700 flex items-center space-x-2">
+          <i data-lucide="message-square-text" class="w-5 h-5"></i>
+          <span>Remarks</span>
+        </label>
+        <input type="text" name="remarks" value="{{record.remarks}}" placeholder="Optional notes (e.g., 'Late arrival', 'Doctor’s appointment')" class="w-full border border-primary-blush-200 rounded-lg px-4 py-3 text-gray-700 focus:ring-2 focus:ring-primary-blush-300 focus:border-primary-blush-500 transition duration-150">
+      </div>
+
+      <div class="flex justify-between pt-4">
+        <a href="/attendance" class="text-gray-600 hover:text-primary-blush-700 transition duration-150 font-medium flex items-center space-x-1">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          <span>Cancel & Back</span>
+        </a>
+        <button type="submit" class="bg-primary-blush-500 text-white font-bold px-6 py-2 rounded-lg shadow-xl hover:bg-primary-blush-700 transition duration-300 transform hover:scale-[1.02] flex items-center space-x-2">
+          <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+          <span>Update Record</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</body>
+
+{{> footer }}
